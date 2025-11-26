@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .success-box {
+        width: 500px;
+        margin: 40px auto;
+        padding: 30px;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .success-box h4 {
+        font-size: 1.7rem;
+        font-weight: 700;
+    }
+
+    .success-box p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+    }
+
+    .btn-custom {
+        background: #ffca28;
+        border-radius: 12px;
+        padding: 10px 25px;
+        font-weight: 700;
+        border: none;
+        color: #5c5400;
+        transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+        background: #ffd95c;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    }
+</style>
+
+<div class="success-box">
+    <h4>Order placed (demo)</h4>
+    <p>This is a a testing checkout page.</p>
+</div>
+
+<div class="text-center">
+    <a href="{% url 'session_dashboard' %}" class="btn-custom">Continue Shopping</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<style>
+    /* Page Title */
+    .welcome-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #4a148c;
+        margin-bottom: 15px;
+    }
+
+    .product-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #6a1b9a;
+        margin-bottom: 25px;
+    }
+
+    /* Product Cards */
+    .product-card {
+        border: none;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #ffffff, #f5e8ff);
+        padding: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: 0.4s ease;
+        height: 360px;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .product-card img {
+        height: 180px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .product-card h5 {
+        margin-top: 10px;
+        font-weight: 700;
+        color: #4a148c;
+    }
+
+    .product-card p {
+        color: #6a1b9a;
+        font-weight: 600;
+    }
+
+    .product-card .btn {
+        border-radius: 15px;
+        padding: 8px 18px;
+        font-weight: 600;
+    }
+
+    /* Cart Box - small & bottom centered */
+    .cart-box {
+        position: fixed;
+        bottom: 390px;
+        left: 85%;
+        transform: translateX(-50%);
+        width: 260px;
+        background: linear-gradient(135deg, #6a1b9a, #ab47bc);
+        color: white;
+        border-radius: 20px;
+        padding: 18px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        z-index: 999;
+        opacity: 0.92;
+    }
+
+    .cart-box h4 {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .cart-box hr {
+        border-color: rgba(255,255,255,0.6);
+    }
+
+    .cart-box .btn {
+        border-radius: 15px;
+        padding: 8px 0;
+        font-weight: 700;
+    }
+</style>
+{% if recently_viewed %}
+<div class="mt-5">
+    <h3>Recently Viewed Products</h3>
+
+    <div class="row g-3 mt-2">
+        {% for p in recently_viewed %}
+        <div class="col-md-2">
+            <div class="card shadow-sm">
+                <img src="{{ p.image.url }}" class="card-img-top" style="height:110px; object-fit:cover">
+                <div class="card-body p-2">
+                    <h6 class="text-truncate">{{ p.name }}</h6>
+                    <p class="text-muted small">₹{{ p.price }}</p>
+
+                    <a href="{% url 'product_detail' p.slug %}" 
+                       class="btn btn-sm btn-primary w-100">View</a>
+                </div>
+            </div>
+        </div>
+       
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+
+<h2 class="welcome-title">Welcome {{ request.session.username }}</h2>
+
+<h3 class="product-title">Available Products</h3>
+
+<div class="row g-4">
+
+    {% for product in products %}
+    <div class="col-md-3">
+        <div class="product-card">
+            <img src="{{ product.image.url }}" class="card-img-top">
+
+            <h5>{{ product.name }}</h5>
+            <p>₹{{ product.price }}</p>
+
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary mt-2 w-100">
+                Add to Cart
+            </a>
+        </div>
+    </div>
+    <!-- Floating Cart Section Bottom Center -->
+  <div class="cart-box shadow">
+    <h4>My Cart</h4>
+    <hr>
+    <a href="{% url 'view_cart' %}" class="btn btn-light w-100">
+        View My Cart
+    </a>
+</div>
+
+    {% endfor %}
+  
+{% endif %}
+
+{% endblock %}
