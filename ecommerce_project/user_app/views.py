@@ -8,6 +8,11 @@ from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
 from .models import Product
 from django.contrib.auth import authenticate, login, logout
+from .models import Product, CartItem, Order, UserProfile
+from django.contrib.auth import authenticate, login as auth_login
+from django.contrib import messages
+from decimal import Decimal
+import json
 
 def Register_user(request):
     if request.method == "POST":

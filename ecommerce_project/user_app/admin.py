@@ -1,8 +1,12 @@
 from django.contrib import admin
-
-# Register your models here.
-from django.contrib import admin
+from .models import Product, Category, CartItem, Order, UserProfile
 from .models import Category, Product, CartItem
+
+admin.site.register(Category)
+admin.site.register(CartItem)
+admin.site.register(UserProfile)
+
+
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
@@ -19,3 +23,13 @@ class ProductAdmin(admin.ModelAdmin):
 class CartItemAdmin(admin.ModelAdmin):
     list_display = ('product', 'user', 'session_key', 'quantity', 'added_at')
     readonly_fields = ('added_at',)
+    # user_app/admin.py
+
+
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ('id','user','total','status','created_at')
+    list_filter = ('status','created_at')
+    readonly_fields = ('items','total','created_at')
