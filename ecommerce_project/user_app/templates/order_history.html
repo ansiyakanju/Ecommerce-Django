@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Order History</h2>
+
+{% if orders %}
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Order ID</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+
+            <td>
+                <ul>
+                    {% for item in order.items %}
+                        <li>
+                            Product ID: {{ item.product_id }} — 
+                            Qty: {{ item.qty }} — 
+                            Price: ₹{{ item.price }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </td>
+
+            <td>₹{{ order.total }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+{% else %}
+    <p>No orders yet.</p>
+{% endif %}
+
+
+{% endblock %}

@@ -39,6 +39,16 @@
 
                 {% if request.session.username %}
                     <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="{% url 'profile' %}">
+                           My Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="{% url 'view_cart' %}">
+                           My Cart
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link fw-semibold" href="{% url 'session_dashboard' %}">
                             Dashboard
                         </a>

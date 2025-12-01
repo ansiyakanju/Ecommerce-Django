@@ -1,10 +1,5 @@
 from django.contrib import admin
 from .models import Product, Category, CartItem, Order, UserProfile
-from .models import Category, Product, CartItem
-
-admin.site.register(Category)
-admin.site.register(CartItem)
-admin.site.register(UserProfile)
 
 
 
@@ -28,8 +23,22 @@ class CartItemAdmin(admin.ModelAdmin):
 
 
 
+
+# class OrderAdmin(admin.ModelAdmin):
+#     list_display = ('id','user','total','status','created_at')
+#     list_filter = ('status','created_at')
+#     readonly_fields = ('items','total','created_at')
+# from django.contrib import admin
+# from .models import Order
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id','user','total','status','created_at')
-    list_filter = ('status','created_at')
-    readonly_fields = ('items','total','created_at')
+    list_display = ('id', 'user', 'total', 'status', 'created_at')
+    list_filter = ('status', 'created_at')
+    search_fields = ('user__username', 'id')
+    readonly_fields = ('formatted_items',)
+    def formatted_items(self, obj):
+        import json
+        return json.dumps(obj.items, indent=4)
+    formatted_items.short_description = "Order Items (JSON Format)"
+# admin.site.register(Order, OrderAdmin)
+
