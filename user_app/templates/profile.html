@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Your Profile</h1>
+
+<p><strong>Username:</strong> {{ request.user.username }}</p>
+<p><strong>Email:</strong> {{ request.user.email }}</p>
+<p><strong>Phone:</strong> {{ profile.phone }}</p>
+<p><strong>Address:</strong> {{ profile.address }}</p>
+
+<a href="{% url 'update_profile' %}">Edit Profile</a>
+{% endblock %}

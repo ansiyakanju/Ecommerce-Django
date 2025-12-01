@@ -1,0 +1,125 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* Center the login container */
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    /* Card with gradient + shadow */
+    .login-box {
+        width: 430px;
+        padding: 35px 40px;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #5c3aff, #9d55ff);
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+        color: white;
+    }
+
+    /* Title style */
+    .login-title {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 25px;
+        font-size: 2rem;
+    }
+
+    /* Floating label input style */
+    .input-group-custom {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .input-custom {
+        width: 100%;
+        padding: 12px 14px;
+        height: 50px;
+        border-radius: 12px;
+        border: 2px solid rgba(255,255,255,0.4);
+        background: rgba(255,255,255,0.15);
+        color: white;
+        font-size: 1rem;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .input-custom:focus {
+        border-color: #fff;
+        background: rgba(255,255,255,0.25);
+        box-shadow: 0 0 8px rgba(255,255,255,0.6);
+    }
+
+    .label-custom {
+        position: absolute;
+        left: 15px;
+        top: 12px;
+        color: #eee;
+        pointer-events: none;
+        transition: 0.3s;
+        font-size: 0.95rem;
+    }
+
+    /* Floating label effect */
+    .input-custom:focus ~ .label-custom,
+    .input-custom:not(:placeholder-shown) ~ .label-custom {
+        top: -10px;
+        left: 10px;
+        font-size: 0.8rem;
+        background: rgba(255,255,255,0.2);
+        padding: 0px 6px;
+        border-radius: 5px;
+        color: #fff;
+    }
+
+    /* Custom Login Button */
+    .btn-login {
+        width: 100%;
+        height: 50px;
+        border-radius: 12px;
+        border: none;
+        background: white;
+        color: #5c3aff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: 0.3s;
+    }
+
+    .btn-login:hover {
+        background: #e8e4ff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-box">
+
+        <h2 class="login-title">Login</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="input-group-custom">
+                <input type="text" name="username" class="input-custom" placeholder=" " />
+                <label class="label-custom">Username</label>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group-custom">
+                <input type="password" name="password" class="input-custom" placeholder=" " />
+                <label class="label-custom">Password</label>
+            </div>
+
+            <button class="btn-login">Login</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
